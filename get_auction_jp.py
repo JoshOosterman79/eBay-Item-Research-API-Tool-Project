@@ -1,0 +1,37 @@
+
+import requests
+from config import access_token
+
+ACCESS_TOKEN = access_token
+URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
+
+
+
+def getAuctionBidJP(card_name):
+
+    bid_count = 0
+
+
+    params = {
+    "q": card_name,
+    "limit": "100",
+    "filter": "buyingOptions:{AUCTION}"
+    }
+
+    headers = {"Authorization": f"Bearer {ACCESS_TOKEN}", "Content-Type": "application/json"}
+
+
+    res = requests.get(URL, params=params, headers=headers)
+
+
+    data = res.json()
+
+
+    if data.get("total") > 0:
+        return bid_count / data.get("total")
+    else:
+        return 0
+    
+
+
+

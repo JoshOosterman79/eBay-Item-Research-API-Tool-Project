@@ -1,0 +1,7 @@
+Name	Age	Department	Salary
+Alice	25	HR	65000.0
+Bob	30	IT	60000.0
+Charlie	28	Finance	55000.0
+Diana	35	IT	65000.0
+Ethan	40	HR	70000.0
+Jacob	32	IT	52000.0
